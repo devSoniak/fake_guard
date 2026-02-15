@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeGuard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container p-6">
+        <header class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-primary" style="font-size: 1.5rem;"></i>
+                <h1 style="font-size: 1.5rem; font-weight: 700;">FakeGuard</h1>
+            </div>
+            <a href="https://github.com" target="_blank" class="btn btn-secondary">
+                <i class="fa-brands fa-github" style="margin-right: 0.5rem;"></i> GitHub
+            </a>
+        </header>
+
+        <div class="grid grid-cols-2 h-full">
+            <!-- Left Column: Input -->
+            <div class="flex flex-col gap-4">
+                <div class="card h-full">
+                    <div class="card-header">
+                        <h2 class="card-title">Analyze Content</h2>
+                        <p class="card-description">Paste suspicious news text, social media posts, or headlines below.</p>
+                    </div>
+                    <div class="card-content">
+                        <textarea id="claimInput" placeholder="Enter text to verify..."></textarea>
+                    </div>
+                    <div class="card-footer justify-between">
+                        <button id="clearBtn" class="btn btn-secondary" onclick="clearInput()">
+                            Clear
+                        </button>
+                        <button id="verifyBtn" class="btn btn-primary" onclick="verifyClaim()">
+                            <span id="btnText">Verify Claim</span>
+                            <span id="loader" class="loader hidden"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title" style="font-size: 1.1rem;">How it works</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="list-disc" style="font-size: 0.9rem; color: hsl(var(--muted-foreground));">
+                            <li>Extracts keywords from your text</li>
+                            <li>Searches live news & social media</li>
+                            <li>Uses AI to cross-reference facts</li>
+                            <li>Provides a credibility score</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="flex flex-col h-full">
+                <!-- Placeholder State -->
+                <div id="resultPlaceholder" class="result-placeholder">
+                    <i class="fa-solid fa-magnifying-glass-chart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <p>Results will appear here</p>
+                </div>
+
+                <!-- Result Content -->
+                <div id="resultContent" class="result-content hidden space-y-4">
+                    <!-- Verdict Card -->
+                    <div class="card">
+                        <div class="card-content" style="padding-top: 1.5rem;">
+                            <div class="verdict-header">
+                                <div id="verdictIconContainer" class="verdict-icon-container">
+                                    <i id="verdictIcon" class="fa-solid fa-check"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h2 id="verdictTitle" style="font-size: 1.5rem; font-weight: 700; margin: 0;">Real News</h2>
+                                    <div class="confidence-container">
+                                        <div class="flex justify-between" style="font-size: 0.8rem; margin-bottom: 0.25rem;">
+                                            <span>Confidence Score</span>
+                                            <span id="confidenceText">98%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div id="confidenceBar" class="progress-value" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <p id="summaryText" style="line-height: 1.6;">
+                                The analysis indicates that this claim is supported by multiple reputable sources.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Details -->
+                    <div class="grid grid-cols-2" style="gap: 1rem; grid-template-columns: 1fr 1fr;">
+                        <div class="card">
+                            <div class="card-header" style="padding-bottom: 0.5rem;">
+                                <h3 class="section-title"><i class="fa-solid fa-flag text-destructive"></i> Red Flags</h3>
+                            </div>
+                            <div class="card-content">
+                                <ul id="redFlagsList" class="list-disc" style="font-size: 0.9rem;">
+                                    <!-- Items -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" style="padding-bottom: 0.5rem;">
+                                <h3 class="section-title"><i class="fa-solid fa-lightbulb text-primary"></i> Advice</h3>
+                            </div>
+                            <div class="card-content">
+                                <p id="adviceText" style="font-size: 0.9rem;">Always verify sources.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sources -->
+                    <div class="card">
+                         <div class="card-header" style="padding-bottom: 0.5rem;">
+                            <h3 class="section-title"><i class="fa-solid fa-newspaper"></i> Related Sources</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="newsList" style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <!-- News Items -->
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Analysis Accordion style -->
+                    <div class="card">
+                        <div class="card-header">
+                           <h3 class="section-title"><i class="fa-solid fa-align-left"></i> Detailed Analysis</h3>
+                       </div>
+                       <div class="card-content">
+                           <p id="detailedText" style="font-size: 0.9rem; color: hsl(var(--muted-foreground)); white-space: pre-wrap;"></p>
+                       </div>
+                   </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
