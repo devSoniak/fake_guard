@@ -16,7 +16,7 @@ FakeGuard is an AI-based fake news detection tool.
    ```
 
 3. Configure Environment Variables:
-   - Check the `.env` file and update your API keys if needed.
+   - Copy `.env.example` to `.env` and fill in your API keys.
    - `NEWSDATA_API_KEY`: NewsData.io
    - `GROQ_API_KEY`: Groq API
    - `X_BEARER_TOKEN`: X (Twitter) API Bearer Token
